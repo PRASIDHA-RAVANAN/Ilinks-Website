@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wavtech Solutions | Advanced Software Training & Academic Project Center</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPink: '#E0247E',
+                        brandPinkHover: '#C2185B',
+                        brandNavy: '#0A192F',
+                        brandNavyLight: '#1E293B',
+                        brandNavyDark: '#050C1A',
+                        brandBlue: '#0284C7',
+                        brandBlueHover: '#0369A1',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Custom Properties & Dual Gradient Classes */
+        :root {
+            --gradient-primary: linear-gradient(135deg, #E0247E 0%, #0284C7 100%);
+            --gradient-hover: linear-gradient(135deg, #C2185B 0%, #0369A1 100%);
+            --gradient-soft: linear-gradient(135deg, rgba(224, 36, 126, 0.08) 0%, rgba(2, 132, 199, 0.08) 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            --gradient-dual-card: linear-gradient(135deg, #0A192F 0%, #E0247E 50%, #0284C7 100%);
+        }
+
+        .btn-gradient {
+            background: var(--gradient-primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gradient:hover {
+            background: var(--gradient-hover);
+            box-shadow: 0 6px 20px rgba(224, 36, 126, 0.4);
+            transform: translateY(-1px);
+        }
+        
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+         
+        .border-gradient-bottom {
+            border-image: var(--gradient-primary) 1;
+        }
+
+        .bg-gradient-dual {
+            background: var(--gradient-primary);
+        }
+
+        .bg-gradient-dual-card {
+            background: var(--gradient-dual-card);
+        }
+
+        .bg-gradient-soft {
+            background: var(--gradient-soft);
+        }
+
+        .card-gradient-border {
+            position: relative;
+            background: #ffffff;
+            border-radius: 1rem;
+            z-index: 1;
+        }
+        .card-gradient-border::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: var(--gradient-primary);
+            border-radius: 1.05rem;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .card-gradient-border:hover::before {
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A192F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        /* Smooth tab animations */
+        .tab-anim {
+            transition: all 0.25s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-brandPink selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-dual text-white text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide">
+        <i class="fa-solid fa-bullhorn mr-2"></i> Admissions Open for Projects & Corporate Internships! Special Group Discounts Available.
+    </div>
+
+    <!-- MAIN NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b-4 border-gradient-bottom" style="border-bottom-style: solid;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
+            <!-- Brand Logo & Title -->
+            <a href="javascript:void(0)" onclick="switchTab('home')" class="flex items-center gap-3 group">
+                <img id="main-logo" src="Wavtech full logo.png" alt="Wavtech Solutions Logo" class="h-10 sm:h-14 w-auto group-hover:scale-105 transition duration-300">
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-1 font-semibold text-sm">
+                <button id="nav-home" onclick="switchTab('home')" class="nav-btn px-4 py-2 text-brandPink border-b-2 border-brandPink tab-anim">Home</button>
+                <button id="nav-about" onclick="switchTab('about')" class="nav-btn px-4 py-2 text-slate-600 hover:text-brandPink tab-anim">About Us</button>
+                <button id="nav-internships" onclick="switchTab('internships')" class="nav-btn px-4 py-2 text-slate-600 hover:text-brandPink tab-anim">Internships</button>
+                <button id="nav-projects" onclick="switchTab('projects')" class="nav-btn px-4 py-2 text-slate-600 hover:text-brandPink tab-anim">Projects</button>
+                <button id="nav-courses" onclick="switchTab('courses')" class="nav-btn px-4 py-2 text-slate-600 hover:text-brandPink tab-anim">Courses & Training</button>
+                <button id="nav-contact" onclick="switchTab('contact')" class="nav-btn px-4 py-2 text-slate-600 hover:text-brandPink tab-anim">Contact Us</button>
+            </nav>
+
+            <!-- CTA Action Buttons & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <button onclick="switchTab('contact')" class="hidden sm:inline-block btn-gradient text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg shadow-md">
+                    Apply Now
+                </button>
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-slate-700 hover:text-brandPink text-2xl p-2 focus:outline-none" aria-label="Toggle Menu">
+                    <i id="menu-icon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Slide-Down Panel -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-2xl">
+            <button onclick="switchTab('home')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-base font-semibold text-brandPink bg-slate-50">Home</button>
+            <button onclick="switchTab('about')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-base font-semibold text-slate-700 hover:text-brandPink hover:bg-slate-50">About Us</button>
+            <button onclick="switchTab('internships')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-base font-semibold text-slate-700 hover:text-brandPink hover:bg-slate-50">Internships</button>
+            <button onclick="switchTab('projects')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-base font-semibold text-slate-700 hover:text-brandPink hover:bg-slate-50">Projects</button>
+            <button onclick="switchTab('courses')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-base font-semibold text-slate-700 hover:text-brandPink hover:bg-slate-50">Courses & Training</button>
+            <button onclick="switchTab('contact')" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-lg text-base font-semibold text-slate-700 hover:text-brandPink hover:bg-slate-50">Contact Us</button>
+            <div class="pt-3">
+                <button onclick="switchTab('contact')" class="w-full btn-gradient text-white font-bold text-sm uppercase tracking-wider py-3.5 rounded-lg shadow-md text-center">
+                    Apply Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTENT ROUTER -->
+    <main class="flex-grow">
+        
+        <!-- ================= PAGE 1: HOME PAGE ================= -->
+        <div id="page-home" class="page-content">
+            <!-- Hero Banner -->
+            <section class="relative bg-brandNavy text-white py-16 sm:py-24 overflow-hidden">
+                <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-dual opacity-20 transform skew-x-12 translate-x-24 hidden lg:block"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <div class="lg:col-span-7 text-center sm:text-left">
+                            <span class="inline-flex items-center gap-2 bg-gradient-dual text-white text-xs font-bold px-4 py-1.5 rounded-full mb-6 shadow-md uppercase tracking-wider">
+                                <i class="fa-solid fa-shield-halved"></i> Premier Skill Development Center
+                            </span>
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                                Transform Your Academic Journey Into a <span class="text-gradient">Tech Career</span>
+                            </h1>
+                            <p class="mt-6 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                                Specialized project guidance, practical corporate internships, and professional certification training engineered for B.E, M.E, Diploma, MCA, and Arts & Science students.
+                            </p>
+                            <div class="mt-8 flex flex-wrap justify-center sm:justify-start gap-4">
+                                <button onclick="switchTab('projects')" class="w-full sm:w-auto btn-gradient text-white font-bold px-8 py-4 rounded-xl shadow-lg text-sm flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-diagram-project"></i> Explore Projects
+                                </button>
+                                <button onclick="switchTab('internships')" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-8 py-4 rounded-xl transition text-sm flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-briefcase"></i> View Internships
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero Feature Card -->
+                        <div class="lg:col-span-5 relative">
+                            <div class="p-1.5 rounded-3xl bg-gradient-dual shadow-2xl">
+                                <div class="bg-brandNavyLight rounded-2xl overflow-hidden p-6 sm:p-8">
+                                    <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                                        <i class="fa-solid fa-star text-brandPink"></i> Why Choose Wavtech?
+                                    </h3>
+                                    <div class="space-y-4">
+                                        <div class="flex items-start gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center text-brandPink flex-shrink-0 mt-1">
+                                                <i class="fa-solid fa-code"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-white">100% Live Code Execution</h4>
+                                                <p class="text-xs text-slate-400">Complete source code with real-time testing support.</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center text-brandBlue flex-shrink-0 mt-1">
+                                                <i class="fa-solid fa-file-pdf"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-white">IEEE Thesis Support</h4>
+                                                <p class="text-xs text-slate-400">Complete documentation, synopsis, and PPT preparation.</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center text-brandPink flex-shrink-0 mt-1">
+                                                <i class="fa-solid fa-certificate"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-white">Verified Certifications</h4>
+                                                <p class="text-xs text-slate-400">Government recognized internship and IPT credentials.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENT SUCCESS STATISTICS SECTION -->
+            <section class="py-16 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-gradient font-bold text-xs uppercase tracking-widest">Our Impact & Achievements</span>
+                        <h2 class="text-3xl font-extrabold text-brandNavy mt-1">Student Success Statistics</h2>
+                        <div class="w-20 h-1 bg-gradient-dual mx-auto mt-3 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+                        <!-- Stat 1 -->
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-xl transition duration-300 hover:border-brandPink group">
+                            <div class="w-12 h-12 rounded-xl bg-pink-100 text-brandPink mx-auto flex items-center justify-center text-xl mb-3 group-hover:bg-gradient-dual group-hover:text-white transition">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <h3 class="text-3xl sm:text-4xl font-black text-brandNavy">500+</h3>
+                            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-2">Students Trained</p>
+                        </div>
+
+                        <!-- Stat 2 -->
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-xl transition duration-300 hover:border-brandBlue group">
+                            <div class="w-12 h-12 rounded-xl bg-sky-100 text-brandBlue mx-auto flex items-center justify-center text-xl mb-3 group-hover:bg-gradient-dual group-hover:text-white transition">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <h3 class="text-3xl sm:text-4xl font-black text-brandNavy">300+</h3>
+                            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-2">Projects Completed</p>
+                        </div>
+
+                        <!-- Stat 3 -->
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-xl transition duration-300 hover:border-brandPink group">
+                            <div class="w-12 h-12 rounded-xl bg-pink-100 text-brandPink mx-auto flex items-center justify-center text-xl mb-3 group-hover:bg-gradient-dual group-hover:text-white transition">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <h3 class="text-3xl sm:text-4xl font-black text-brandNavy">100+</h3>
+                            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-2">Internships</p>
+                        </div>
+
+                        <!-- Stat 4 -->
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-xl transition duration-300 hover:border-brandBlue group">
+                            <div class="w-12 h-12 rounded-xl bg-sky-100 text-brandBlue mx-auto flex items-center justify-center text-xl mb-3 group-hover:bg-gradient-dual group-hover:text-white transition">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <h3 class="text-3xl sm:text-4xl font-black text-brandNavy">10+</h3>
+                            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-2">Professional Courses</p>
+                        </div>
+
+                        <!-- Stat 5 -->
+                        <div class="col-span-2 sm:col-span-1 bg-slate-50 border border-slate-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-xl transition duration-300 hover:border-brandPink group">
+                            <div class="w-12 h-12 rounded-xl bg-pink-100 text-brandPink mx-auto flex items-center justify-center text-xl mb-3 group-hover:bg-gradient-dual group-hover:text-white transition">
+                                <i class="fa-solid fa-face-smile"></i>
+                            </div>
+                            <h3 class="text-3xl sm:text-4xl font-black text-brandNavy">90%</h3>
+                            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-2">Student Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Features & Offerings Grid -->
+            <section class="py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-gradient font-bold text-xs uppercase tracking-widest">Our Offerings</span>
+                        <h2 class="text-3xl font-extrabold text-brandNavy mt-1">Complete Technical Solutions</h2>
+                        <div class="w-20 h-1 bg-gradient-dual mx-auto mt-3 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                            <img src="Home page Image 2.avif" alt="Academic Projects" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                            <div class="p-6 flex flex-col flex-grow justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-xl bg-pink-50 text-brandPink flex items-center justify-center text-xl mb-4 group-hover:bg-gradient-dual group-hover:text-white transition duration-300">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-brandNavy mb-2">Academic Projects</h3>
+                                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                                        Tailored IEEE and custom application project assistance for B.E, M.E, Diploma, MCA, and Arts & Science students across all major software domains.
+                                    </p>
+                                </div>
+                                <button onclick="switchTab('projects')" class="text-gradient font-bold text-xs sm:text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                                    Explore Project Domains <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                            <img src="Home Page Image 3.jpg" alt="Student Internships" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                            <div class="p-6 flex flex-col flex-grow justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-brandBlue flex items-center justify-center text-xl mb-4 group-hover:bg-gradient-dual group-hover:text-white transition duration-300">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-brandNavy mb-2">Student Internships</h3>
+                                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                                        Gain practical experience working on real-time software modules using industrial frameworks, cloud databases, and standard tools.
+                                    </p>
+                                </div>
+                                <button onclick="switchTab('internships')" class="text-gradient font-bold text-xs sm:text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                                    Internship Opportunities <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                            <img src="Home page Image 4.avif" alt="Skill Certification" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                            <div class="p-6 flex flex-col flex-grow justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-xl bg-pink-50 text-brandPink flex items-center justify-center text-xl mb-4 group-hover:bg-gradient-dual group-hover:text-white transition duration-300">
+                                        <i class="fa-solid fa-laptop-code"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-brandNavy mb-2">Skill Certification</h3>
+                                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                                        Intensive lab-based computer courses in Full Stack Java, Python, AI/ML, Data Science, Web Design, and Tally with 1-on-1 practical mentorship.
+                                    </p>
+                                </div>
+                                <button onclick="switchTab('courses')" class="text-gradient font-bold text-xs sm:text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                                    View Full Syllabus <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 2: ABOUT US ================= -->
+        <div id="page-about" class="page-content hidden">
+            <section class="bg-brandNavy text-white py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">About Wavtech Solutions</h1>
+                    <p class="text-slate-300 text-sm mt-3 max-w-2xl mx-auto">Bridging the gap between academic theory and real-world industrial software execution in Trichy.</p>
+                </div>
+            </section> 
+
+            <section class="py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- About Identity Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                        <div>
+                            <span class="text-gradient font-bold text-xs uppercase tracking-wider">Our Identity</span>
+                            <h2 class="text-3xl font-extrabold text-brandNavy mt-1 mb-6">Empowering Engineering & Science Scholars</h2>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Established in Karumandapam, Trichy, <strong class="text-brandNavy">Wavtech Solutions</strong> has built a strong reputation as an industry-focused technical training institute and software development research center.
+                            </p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                We specialize in mentoring students through their final year academic projects, offering hands-on industrial internships (IPT), and delivering career-focused IT courses designed around current market demands.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-200 text-center">
+                                <div>
+                                    <h4 class="text-2xl font-black text-gradient">500+</h4>
+                                    <p class="text-[11px] font-bold text-slate-700 mt-1 uppercase">Students Trained</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-2xl font-black text-brandNavy">300+</h4>
+                                    <p class="text-[11px] font-bold text-slate-700 mt-1 uppercase">Projects Completed</p>
+                                </div>
+                                <div class="col-span-2 sm:col-span-1">
+                                    <h4 class="text-2xl font-black text-gradient">90%</h4>
+                                    <p class="text-[11px] font-bold text-slate-700 mt-1 uppercase">Student Satisfaction</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl overflow-hidden shadow-2xl relative border-4 border-white">
+                            <img src="About US PAge Image 1.avif" alt="Tech Workspace Lab" class="w-full h-80 lg:h-96 object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brandNavy/90 via-transparent to-transparent flex items-end p-8">
+                                <div class="text-white">
+                                    <h4 class="text-xl font-bold">State-of-the-Art Software Lab</h4>
+                                    <p class="text-xs text-slate-300 mt-1">Equipped with modern workstations, cloud server access, and high-speed internet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mission & Vision Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                        <!-- Vision Card -->
+                        <div class="bg-gradient-dual p-1 rounded-3xl shadow-xl">
+                            <div class="bg-white rounded-[22px] p-8 h-full flex flex-col justify-between">
+                                <div>
+                                    <div class="w-14 h-14 rounded-2xl bg-pink-50 text-brandPink flex items-center justify-center text-2xl mb-6">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-black text-brandNavy mb-4">Our Vision</h3>
+                                    <p class="text-slate-600 text-sm leading-relaxed">
+                                        To become a leading regional hub for practical tech education, empowering aspiring engineers and technology enthusiasts with industry-grade software capabilities, technical confidence, and innovative problem-solving mindsets to shape the future of digital solutions.
+                                    </p>
+                                </div>
+                                <ul class="mt-6 space-y-2 text-xs font-bold text-slate-700">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brandPink"></i> Technology Excellence</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brandPink"></i> Industry-Relevant Skill Sets</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Mission Card -->
+                        <div class="bg-gradient-dual p-1 rounded-3xl shadow-xl">
+                            <div class="bg-white rounded-[22px] p-8 h-full flex flex-col justify-between">
+                                <div>
+                                    <div class="w-14 h-14 rounded-2xl bg-sky-50 text-brandBlue flex items-center justify-center text-2xl mb-6">
+                                        <i class="fa-solid fa-bullseye"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-black text-brandNavy mb-4">Our Mission</h3>
+                                    <p class="text-slate-600 text-sm leading-relaxed">
+                                        Our mission is to deliver rigorous, interactive, and personalized hands-on technical training, academic project execution support, and industrial internships that equip students with real-world experience, bridging academia with industry expectations.
+                                    </p>
+                                </div>
+                                <ul class="mt-6 space-y-2 text-xs font-bold text-slate-700">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brandBlue"></i> 100% Practical Implementation</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brandBlue"></i> Individual Student Mentorship</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Educational Pillars -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-12">
+                        <h3 class="text-2xl font-bold text-brandNavy mb-8 text-center border-b pb-4">Core Educational Pillars</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-check-circle text-brandPink text-2xl mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-base text-brandNavy">Individual Desktop Allocation</h5>
+                                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Every student works on a dedicated high-performance workstation during practical lab sessions.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-check-circle text-brandBlue text-2xl mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-base text-brandNavy">Industry Mentor Guidance</h5>
+                                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Learn directly from senior software engineers with extensive domain and architecture expertise.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-check-circle text-brandPink text-2xl mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-base text-brandNavy">Complete Viva & Defense Training</h5>
+                                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Comprehensive mock oral exams and step-by-step project defense presentation preparation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 3: INTERNSHIPS ================= -->
+        <div id="page-internships" class="page-content hidden">
+            <section class="bg-brandNavy text-white py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">Student Internship Programs</h1>
+                    <p class="text-slate-300 text-sm mt-3 max-w-2xl mx-auto">Click any internship card to inspect batch schedules, syllabus, and certification details.</p>
+                </div>
+            </section>
+
+            <section class="py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <!-- Corporate Internship Card -->
+                        <div onclick="showInternshipDetails('corporate')" class="bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl hover:border-brandPink transition cursor-pointer group flex flex-col justify-between overflow-hidden">
+                            <img src="Intern Page Image 1.avif" alt="Corporate Software Internship" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                            <div class="p-8 flex flex-col flex-grow justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="bg-pink-100 text-brandPink text-xs font-bold px-3 py-1 rounded-full">Most Popular</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-brandPink transition"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-brandNavy mb-3">Corporate Software Internship</h3>
+                                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                                        Designed for students seeking hands-on exposure to full-stack application development, database architecture, and REST API development.
+                                    </p>
+                                    <ul class="space-y-2 text-xs font-semibold text-slate-700 mb-6">
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandPink"></i> 1 Month / 2 Months / 3 Months Duration</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandPink"></i> Real-time Project Allocation</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandPink"></i> Verified Internship Certificate</li>
+                                    </ul>
+                                </div>
+                                <span class="text-brandPink font-bold text-xs uppercase tracking-wider group-hover:underline">Click for detailed syllabus & schedule &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- IPT Card -->
+                        <div onclick="showInternshipDetails('ipt')" class="bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl hover:border-brandBlue transition cursor-pointer group flex flex-col justify-between overflow-hidden">
+                            <img src="Intern Page Image 2.avif" alt="Inplant Training" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                            <div class="p-8 flex flex-col flex-grow justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="bg-sky-100 text-brandBlue text-xs font-bold px-3 py-1 rounded-full">Academic Requirement</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-brandBlue transition"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-brandNavy mb-3">Inplant Training (IPT)</h3>
+                                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                                        Intensive short-term training programs held during college semester holidays for B.E, B.Tech, and Diploma students.
+                                    </p>
+                                    <ul class="space-y-2 text-xs font-semibold text-slate-700 mb-6">
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandBlue"></i> 5 / 10 / 15 Days Intensive Options</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandBlue"></i> Hands-on Technical Workshops</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandBlue"></i> Official IPT Certificate</li>
+                                    </ul>
+                                </div>
+                                <span class="text-brandBlue font-bold text-xs uppercase tracking-wider group-hover:underline">Click for batch options & syllabus &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 4: PROJECTS ================= -->
+        <div id="page-projects" class="page-content hidden">
+            <section class="bg-brandNavy text-white py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">Final Year Academic Project Support</h1>
+                    <p class="text-slate-300 text-sm mt-3 max-w-2xl mx-auto">IEEE Papers & Custom Final Year Project Execution for B.E, M.E, Diploma, MCA, and Arts & Science Students.</p>
+                </div>
+            </section>
+
+            <section class="py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Dynamic Search and Filter Bar -->
+                    <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 mb-12">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Select Degree</label>
+                                <select id="project-degree-filter" onchange="filterProjects()" class="w-full px-4 py-2.5 border rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:border-brandPink">
+                                    <option value="all">All Degrees</option>
+                                    <option value="be">B.E / B.Tech</option>
+                                    <option value="me">M.E / M.Tech</option>
+                                    <option value="diploma">Diploma</option>
+                                    <option value="arts">Arts & Science (BCA/B.Sc)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Domain</label>
+                                <select id="project-domain-filter" onchange="filterProjects()" class="w-full px-4 py-2.5 border rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:border-brandPink">
+                                    <option value="all">All Domains</option>
+                                    <option value="javaprojects">Java Projects</option>
+                                    <option value="pythonprojects">Python Projects</option>
+                                    <option value="androidprojects">Android Projects</option>
+                                    <option value="datascience">Data Science</option>
+                                    <option value="blockchain">Blockchain</option>
+                                    <option value="iot">IoT</option>
+                                    <option value="imageprocessing">Image Processing</option>
+                                    <option value="nlp">NLP</option>
+                                    <option value="aiml">AI & Machine Learning</option>
+                                    <option value="web">Web & Full Stack</option>
+                                    <option value="cyber">Cyber Security & Cloud</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="resetProjectFilters()" class="w-full btn-gradient text-white font-bold py-2.5 px-4 rounded-lg text-xs uppercase tracking-wider">
+                                    Reset Filters
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Domain Cards Grid -->
+                    <div id="project-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        
+                        <!-- Java Projects Card -->
+                        <div data-domain="javaprojects" data-degree="be me diploma arts" onclick="showProjectDetails('javaprojects')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-brands fa-java text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">Spring Boot / Swing / J2EE</span>
+                                    <h3 class="text-xl font-extrabold mt-1">Java Projects</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Enterprise Java application development, Spring Boot microservices, distributed banking systems, and secure web applications.</p>
+                                <span class="text-brandPink font-bold text-xs group-hover:underline">View Java IEEE Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Python Projects Card -->
+                        <div data-domain="pythonprojects" data-degree="be me diploma arts" onclick="showProjectDetails('pythonprojects')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual-card p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-brands fa-python text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">Django / Flask / OpenCV</span>
+                                    <h3 class="text-xl font-extrabold mt-1">Python Projects</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Full stack Django/Flask web apps, automation systems, data scraper engines, and predictive algorithm implementations.</p>
+                                <span class="text-brandBlue font-bold text-xs group-hover:underline">View Python IEEE Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Android Projects Card -->
+                        <div data-domain="androidprojects" data-degree="be me diploma arts" onclick="showProjectDetails('androidprojects')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-brands fa-android text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">Android Studio / Firebase / Kotlin</span>
+                                    <h3 class="text-xl font-extrabold mt-1">Android Projects</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Native mobile applications, IoT-controlled mobile systems, location tracking apps, and Firebase real-time integrations.</p>
+                                <span class="text-brandPink font-bold text-xs group-hover:underline">View Android IEEE Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Data Science Card -->
+                        <div data-domain="datascience" data-degree="be me arts" onclick="showProjectDetails('datascience')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual-card p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-solid fa-chart-pie text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">Pandas / Seaborn / Scikit-Learn</span>
+                                    <h3 class="text-xl font-extrabold mt-1">Data Science</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Big Data analytics, predictive modeling, data visualization dashboards, and statistical forecasting frameworks.</p>
+                                <span class="text-brandBlue font-bold text-xs group-hover:underline">View Data Science Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Blockchain Card -->
+                        <div data-domain="blockchain" data-degree="be me" onclick="showProjectDetails('blockchain')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-solid fa-link text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">Solidity / Ethereum / Smart Contracts</span>
+                                    <h3 class="text-xl font-extrabold mt-1">Blockchain</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Decentralized applications (DApps), Smart Contracts execution, tamper-proof electronic voting, and supply chain tracking.</p>
+                                <span class="text-brandPink font-bold text-xs group-hover:underline">View Blockchain Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- IoT Card -->
+                        <div data-domain="iot" data-degree="be me diploma" onclick="showProjectDetails('iot')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual-card p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-solid fa-network-wired text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">ESP32 / Raspberry Pi / Sensors</span>
+                                    <h3 class="text-xl font-extrabold mt-1">IoT Projects</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Smart home automation, cloud telemetry dashboards, environmental monitoring sensors, and industrial embedded IoT systems.</p>
+                                <span class="text-brandBlue font-bold text-xs group-hover:underline">View IoT IEEE Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Image Processing Card -->
+                        <div data-domain="imageprocessing" data-degree="be me" onclick="showProjectDetails('imageprocessing')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-solid fa-camera text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">OpenCV / MATLAB / CNN</span>
+                                    <h3 class="text-xl font-extrabold mt-1">Image Processing</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Medical diagnostic image segmentation, facial recognition systems, biometric verification, and automated object detection.</p>
+                                <span class="text-brandPink font-bold text-xs group-hover:underline">View Image Processing Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- NLP Card -->
+                        <div data-domain="nlp" data-degree="be me arts" onclick="showProjectDetails('nlp')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual-card p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-solid fa-comments text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">NLTK / Transformers / BERT</span>
+                                    <h3 class="text-xl font-extrabold mt-1">NLP (Natural Language Processing)</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">AI Chatbots, sentiment analysis models, speech-to-text conversion tools, and automated document summarization engines.</p>
+                                <span class="text-brandBlue font-bold text-xs group-hover:underline">View NLP IEEE Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- AI ML Domain Card -->
+                        <div data-domain="aiml" data-degree="be me arts" onclick="showProjectDetails('aiml')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-solid fa-brain text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">Python / TensorFlow</span>
+                                    <h3 class="text-xl font-extrabold mt-1">AI & Machine Learning</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Predictive modeling, Neural Networks, Computer Vision, and Deep Learning IEEE implementations.</p>
+                                <span class="text-brandPink font-bold text-xs group-hover:underline">View IEEE Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Web Dev Domain Card -->
+                        <div data-domain="web" data-degree="be me diploma arts" onclick="showProjectDetails('webdev')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual-card p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-solid fa-code text-4xl text-white/90 opacity-90"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/25 px-2.5 py-1 rounded-full text-white shadow">Java / Python / React</span>
+                                    <h3 class="text-xl font-extrabold mt-1 text-white">Web & Full Stack</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Enterprise web applications, E-commerce systems, database portals, and cloud service integration.</p>
+                                <span class="text-brandBlue font-bold text-xs group-hover:underline">View IEEE Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Cyber Security Domain Card -->
+                        <div data-domain="cyber" data-degree="be me" onclick="showProjectDetails('cyber')" class="project-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition cursor-pointer group overflow-hidden">
+                            <div class="h-44 bg-gradient-dual p-6 flex flex-col justify-between text-white relative">
+                                <i class="fa-solid fa-shield-halved text-4xl opacity-80"></i>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-1 rounded-full">Cryptography / Cloud</span>
+                                    <h3 class="text-xl font-extrabold mt-1">Cyber Security & Cloud</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">Network security algorithms, cloud encryption techniques, intrusion detection, and privacy frameworks.</p>
+                                <span class="text-brandPink font-bold text-xs group-hover:underline">View IEEE Topics & Deliverables &rarr;</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 5: COURSES & TRAINING ================= -->
+        <div id="page-courses" class="page-content hidden">
+            <section class="bg-brandNavy text-white py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">Professional Course Certifications</h1>
+                    <p class="text-slate-300 text-sm mt-3 max-w-2xl mx-auto">Interactive computer lab training with individual desk allocation. Click any course to open module syllabus.</p>
+                </div>
+            </section>
+
+            <section class="py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Courses Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+                        <!-- HTML & CSS Card -->
+                        <div onclick="showCourseDetails('htmlcss')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandPink hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-brands fa-html5 text-4xl text-brandPink group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">HTML & CSS</h4>
+                        </div>
+
+                        <!-- Web Designing Card -->
+                        <div onclick="showCourseDetails('webdesigning')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandBlue hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-pen-ruler text-4xl text-brandBlue group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">Web Designing</h4>
+                        </div>
+
+                        <!-- .NET Development Card -->
+                        <div onclick="showCourseDetails('dotnet')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandPink hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-code font-bold text-4xl text-brandPink group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">.NET Framework & C#</h4>
+                        </div>
+
+                        <!-- Digital Marketing Card -->
+                        <div onclick="showCourseDetails('digitalmarketing')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandBlue hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-bullhorn text-4xl text-brandBlue group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">Digital Marketing</h4>
+                        </div>
+
+                        <!-- MS Office Suite Card -->
+                        <div onclick="showCourseDetails('msoffice')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandPink hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-file-word text-4xl text-brandPink group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">MS Office Suite</h4>
+                        </div>
+
+                        <!-- Python Programming Card -->
+                        <div onclick="showCourseDetails('python')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandBlue hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-brands fa-python text-4xl text-brandBlue group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">Python Programming</h4>
+                        </div>
+
+                        <!-- Java Full Stack Card -->
+                        <div onclick="showCourseDetails('java')" class="bg-white p-6 rounded-2xl border-2 border-brandPink shadow-md hover:border-brandBlue hover:shadow-xl transition cursor-pointer text-center group relative">
+                            <span class="absolute -top-3 right-4 bg-gradient-dual text-white text-[9px] font-black px-2.5 py-1 rounded-full uppercase">Featured</span>
+                            <i class="fa-brands fa-java text-4xl text-brandPink group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">Java Full Stack</h4>
+                        </div>
+
+                        <!-- AI & Machine Learning Card -->
+                        <div onclick="showCourseDetails('aiml')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandPink hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-brain text-4xl text-brandPink group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">AI & Machine Learning</h4>
+                        </div>
+
+                        <!-- Data Science Card -->
+                        <div onclick="showCourseDetails('datascience')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandBlue hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-chart-pie text-4xl text-brandBlue group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">Data Science</h4>
+                        </div>
+
+                        <!-- C & C++ Card -->
+                        <div onclick="showCourseDetails('c')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandPink hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-terminal text-4xl text-brandPink group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">C & C++ Programming</h4>
+                        </div>
+
+                        <!-- Tally Prime Card -->
+                        <div onclick="showCourseDetails('tally')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandBlue hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-calculator text-4xl text-brandBlue group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">Tally Prime</h4>
+                        </div>
+
+                        <!-- DCA / PGDCA Card -->
+                        <div onclick="showCourseDetails('generic')" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brandPink hover:shadow-xl transition cursor-pointer text-center group">
+                            <i class="fa-solid fa-desktop text-4xl text-brandPink group-hover:scale-110 transition mb-3"></i>
+                            <h4 class="font-bold text-sm text-brandNavy">DCA / PGDCA</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 6: CONTACT US ================= -->
+        <div id="page-contact" class="page-content hidden">
+            <section class="bg-brandNavy text-white py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">Contact Wavtech Solutions</h1>
+                    <p class="text-slate-300 text-sm mt-3 max-w-2xl mx-auto">Reach out to book a consultation, project registration, or course inquiry.</p>
+                </div>
+            </section>
+
+            <section class="py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+                        <!-- Contact Info Card -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-l-8 border-brandPink flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-brandNavy mb-6">Office Address & Contacts</h3>
+                                <div class="space-y-6 text-sm text-slate-700">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-pink-50 flex items-center justify-center text-brandPink text-xl flex-shrink-0">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-bold text-brandNavy">Campus Address</h5>
+                                            <p class="text-xs text-slate-600 mt-1">19, 3rd Cross, Alpha Nagar, Karumandapam, Tiruchirappalli - 620001, Tamil Nadu, India.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center text-brandBlue text-xl flex-shrink-0">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-bold text-brandNavy">Phone Numbers</h5>
+                                            <p class="text-xs text-slate-600 mt-1">Landline: 0431 3154070</p>
+                                            <p class="text-xs text-slate-600">Mobile: +91 90250 48977</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-pink-50 flex items-center justify-center text-brandPink text-xl flex-shrink-0">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-bold text-brandNavy">Official Email</h5>
+                                            <p class="text-xs text-slate-600 mt-1">wavtech@gmail.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inquiry Form -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200">
+                            <h3 class="text-2xl font-bold text-brandNavy mb-4">Send an Online Inquiry</h3>
+                            <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Full Name</label>
+                                    <input type="text" id="form-name" required class="w-full px-4 py-2.5 border rounded-lg text-xs focus:outline-none focus:border-brandPink">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Phone Number</label>
+                                    <input type="tel" id="form-phone" required class="w-full px-4 py-2.5 border rounded-lg text-xs focus:outline-none focus:border-brandPink">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Service Required</label>
+                                    <select id="form-service" class="w-full px-4 py-2.5 border rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:border-brandPink">
+                                        <option>Final Year Academic Projects</option>
+                                        <option>Student Internship / IPT</option>
+                                        <option>Software Certification Training</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full btn-gradient text-white font-bold py-3.5 rounded-lg text-xs uppercase tracking-wider shadow-lg">
+                                    Submit Request
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Interactive Google Map -->
+                    <div class="bg-white p-4 rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                        <h3 class="text-xl font-bold text-brandNavy mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-brandPink"></i> Find Us On Google Maps
+                        </h3>
+                        <div class="w-full h-80 sm:h-96 rounded-xl overflow-hidden border">
+                            <iframe 
+                                title="Wavtech Solutions Location Map"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.777093256034!2d78.67292157480572!3d10.828359789323386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baaf508c9ddae8b%3A0xb357aeef79b47e58!2sKarumandapam%2C%20Tiruchirappalli%2C%20Tamil%20Nadu%20620001!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" 
+                                class="w-full h-full border-0" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- UNIFIED INTERACTIVE MODAL DIALOG CONTAINER -->
+    <div id="info-modal" class="fixed inset-0 z-50 bg-brandNavyDark/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl transform transition-all border-2 border-brandPink">
+            <!-- Dynamic Modal Header -->
+            <div class="btn-gradient p-6 text-white flex justify-between items-center">
+                <h3 id="modal-title" class="text-xl font-black flex items-center gap-3">
+                    <i class="fa-solid fa-circle-info"></i> Information
+                </h3>
+                <button onclick="closeInfoModal()" class="text-white hover:text-slate-200 text-3xl font-bold leading-none focus:outline-none">&times;</button>
+            </div>
+            
+            <!-- Dynamic Modal Content Body -->
+            <div class="p-8 text-xs sm:text-sm text-slate-700 space-y-6 max-h-[70vh] overflow-y-auto">
+                <div>
+                    <h4 class="font-bold text-brandNavy text-xs uppercase tracking-wider border-b pb-1 mb-2">Program Overview</h4>
+                    <p id="modal-description" class="leading-relaxed text-slate-600">Details loading...</p>
+                </div>
+
+                <div id="modal-badge-container" class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div>
+                        <span class="font-bold text-brandPink block text-xs" id="modal-meta-label-1">Duration:</span>
+                        <span id="modal-meta-val-1" class="font-extrabold text-slate-800 text-sm">--</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-brandBlue block text-xs" id="modal-meta-label-2">Eligibility:</span>
+                        <span id="modal-meta-val-2" class="font-extrabold text-slate-800 text-sm">--</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 id="modal-list-title" class="font-bold text-brandNavy text-xs uppercase tracking-wider border-b pb-1 mb-3">Key Highlights & Syllabus</h4>
+                    <ul id="modal-list-items" class="space-y-2.5 pl-1">
+                        <!-- Dynamic LI Elements -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modal Action Buttons -->
+            <div class="p-5 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
+                <button onclick="closeInfoModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs hover:bg-slate-300 transition">Close</button>
+                <button onclick="closeInfoModal(); switchTab('contact');" class="btn-gradient text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-md">Enroll / Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SITE FOOTER -->
+    <footer class="bg-brandNavy text-white py-12 border-t-4 border-gradient-bottom" style="border-top-style: solid;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-400 space-y-3">
+            <p class="font-extrabold text-white text-base">Wavtech Solutions &mdash; Technology for Green Revolution</p>
+            <p>19, 3rd Cross Alpha Nagar, Karumandapam, Trichy - 620001, Tamil Nadu.</p>
+            <p class="pt-4 border-t border-slate-800">&copy; Wavtech Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT ENGINE -->
+    <script>
+        // DATA STRUCTURES FOR MODAL DIALOGS
+        const courseData = {
+            htmlcss: {
+                title: "HTML & CSS Web Fundamentals",
+                icon: "fa-brands fa-html5",
+                desc: "Master core web standards, HTML5 semantic markup, CSS3 styling, Flexbox, CSS Grid, animations, and modern responsive layouts.",
+                meta1Label: "Course Duration", meta1Val: "30 Hours",
+                meta2Label: "Eligibility", meta2Val: "Beginners, School & College Students",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "HTML5 Structural Elements & Forms",
+                    "CSS3 Styling, Colors, Typography & Selectors",
+                    "Flexbox & CSS Grid Layout Systems",
+                    "Responsive Web Design & Media Queries",
+                    "CSS Keyframe Animations & Transitions"
+                ]
+            },
+            webdesigning: {
+                title: "Professional Web Designing",
+                icon: "fa-solid fa-pen-ruler",
+                desc: "Learn UI/UX layout principles, front-end design tools, HTML5, CSS3, JavaScript basics, and Tailwind CSS/Bootstrap frameworks.",
+                meta1Label: "Course Duration", meta1Val: "45 - 60 Hours",
+                meta2Label: "Eligibility", meta2Val: "All Stream Students & Designers",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "UI/UX Design Concepts & Wireframing",
+                    "HTML5, CSS3 & Responsive Design",
+                    "JavaScript DOM Manipulation Fundamentals",
+                    "Tailwind CSS & Bootstrap Frameworks",
+                    "Designing Mobile-First Interactive Websites"
+                ]
+            },
+            dotnet: {
+                title: ".NET Framework & C# Development",
+                icon: "fa-solid fa-code",
+                desc: "Comprehensive software development training covering C# syntax, Object-Oriented Programming, ASP.NET Core MVC, and SQL database integration.",
+                meta1Label: "Course Duration", meta1Val: "60 Hours",
+                meta2Label: "Eligibility", meta2Val: "B.E, Diploma, MCA, B.Sc CS",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "C# Fundamentals & Object-Oriented Programming",
+                    "ASP.NET Core Web Application Architecture",
+                    "Entity Framework Core & SQL Server Database",
+                    "Building RESTful Web APIs in .NET",
+                    "Application Deployment & Security Basics"
+                ]
+            },
+            digitalmarketing: {
+                title: "Digital Marketing & SEO Certification",
+                icon: "fa-solid fa-bullhorn",
+                desc: "Practical digital strategy training in Search Engine Optimization (SEO), Social Media Marketing (SMM), Google Ads, and content marketing.",
+                meta1Label: "Course Duration", meta1Val: "40 Hours",
+                meta2Label: "Eligibility", meta2Val: "Arts, Business & Engineering Students",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "On-Page & Off-Page Search Engine Optimization (SEO)",
+                    "Google Search Console & Analytics Integration",
+                    "Social Media Marketing (Instagram, LinkedIn, Facebook)",
+                    "Pay-Per-Click (PPC) & Google Ads Campaigns",
+                    "Content Strategy, Email & Affiliate Marketing"
+                ]
+            },
+            msoffice: {
+                title: "MS Office Suite & Workplace Productivity",
+                icon: "fa-solid fa-file-word",
+                desc: "Comprehensive workplace computer training covering Microsoft Word, Excel spreadsheet functions, PowerPoint presentations, and Access databases.",
+                meta1Label: "Course Duration", meta1Val: "30 Hours",
+                meta2Label: "Eligibility", meta2Val: "Open to All Students & Beginners",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "MS Word: Document Formatting & Layouts",
+                    "MS Excel: Formulas, VLOOKUP, Pivot Tables & Data Analysis",
+                    "MS PowerPoint: Slide Design & Professional Presentations",
+                    "MS Outlook & Office Collaboration Tools",
+                    "Data Entry & Office Management Basics"
+                ]
+            },
+            java: {
+                title: "Java Full Stack Development",
+                icon: "fa-brands fa-java",
+                desc: "Complete hands-on Java certification program covering Core Java, OOPs, Enterprise Java, Spring Boot microservices, and database integration.",
+                meta1Label: "Course Duration", meta1Val: "60 - 90 Hours",
+                meta2Label: "Eligibility", meta2Val: "B.E, M.E, Diploma, BCA, B.Sc",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "Core Java Syntax, Data Types & Control Structures",
+                    "Object-Oriented Programming (OOPs) Principles & Design",
+                    "Exception Handling & Java Collections Framework",
+                    "Spring Boot Microservices & REST API Design",
+                    "MySQL Database Querying & Hibernate ORM"
+                ]
+            },
+            python: {
+                title: "Python Programming & Data Science",
+                icon: "fa-brands fa-python",
+                desc: "Master Python programming from basic syntax to advanced data structures, Web Development with Django, and Data Analytics.",
+                meta1Label: "Course Duration", meta1Val: "45 - 60 Hours",
+                meta2Label: "Eligibility", meta2Val: "All Engineering & Science Students",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "Python Control Flow, Functions & File Management",
+                    "Object-Oriented Python Programming",
+                    "Data Structures & Pandas/NumPy Integration",
+                    "Web Frameworks: Flask & Django",
+                    "Database Connectivity with SQLite and MySQL"
+                ]
+            },
+            aiml: {
+                title: "AI & Machine Learning Certification",
+                icon: "fa-solid fa-brain",
+                desc: "Supervised & Unsupervised Machine Learning algorithms, Computer Vision using OpenCV, and Deep Learning with TensorFlow.",
+                meta1Label: "Course Duration", meta1Val: "60 - 90 Hours",
+                meta2Label: "Eligibility", meta2Val: "CS, IT, ECE & Mechanical Students",
+                listTitle: "Curriculum Highlights",
+                items: [
+                    "Linear Regression, Decision Trees & Random Forests",
+                    "Neural Networks & Deep Learning Architectures",
+                    "OpenCV for Image Processing & Detection",
+                    "Natural Language Processing (NLP) Models"
+                ]
+            },
+            datascience: {
+                title: "Data Science & Analytics",
+                icon: "fa-solid fa-chart-pie",
+                desc: "Learn statistical modeling, data cleaning, visualization using Matplotlib/Seaborn, and predictive data analysis.",
+                meta1Label: "Course Duration", meta1Val: "60 Hours",
+                meta2Label: "Eligibility", meta2Val: "All Stream College Scholars",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "Exploratory Data Analysis (EDA) with Python",
+                    "Data Visualization via Seaborn & Matplotlib",
+                    "Statistical Inference & Hypothesis Testing",
+                    "Machine Learning Model Building & Tuning"
+                ]
+            },
+            c: {
+                title: "C & C++ Fundamentals",
+                icon: "fa-solid fa-terminal",
+                desc: "Build strong logic and programming foundations through procedural C and object-oriented C++ programming concepts.",
+                meta1Label: "Course Duration", meta1Val: "45 Hours",
+                meta2Label: "Eligibility", meta2Val: "First Year & Diploma Students",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "Pointers, Memory Allocation & Data Structures",
+                    "C Syntax, Logic & File Handling",
+                    "C++ Classes, Objects, Inheritance & Polymorphism",
+                    "Standard Template Library (STL) Fundamentals"
+                ]
+            },
+            tally: {
+                title: "Tally Prime & Business Accounting",
+                icon: "fa-solid fa-calculator",
+                desc: "Practical training in computerized accounting, GST filing, voucher entries, payroll management, and inventory tracking.",
+                meta1Label: "Course Duration", meta1Val: "30 - 45 Hours",
+                meta2Label: "Eligibility", meta2Val: "Commerce, Arts & Business Students",
+                listTitle: "Curriculum Modules",
+                items: [
+                    "Financial Accounting & Journal Entries",
+                    "GST Creation, Invoicing & Returns Setup",
+                    "Inventory Management & Stock Auditing",
+                    "Payroll Accounting & Balance Sheet Generation"
+                ]
+            },
+            generic: {
+                title: "Skill Certification Program",
+                icon: "fa-solid fa-desktop",
+                desc: "Practical computer lab training guided by industrial experts with hands-on exercises and completion certification.",
+                meta1Label: "Duration", meta1Val: "30 - 60 Hours",
+                meta2Label: "Eligibility", meta2Val: "Open to All College Students",
+                listTitle: "Key Benefits",
+                items: [
+                    "Dedicated Individual Workstation Allocation",
+                    "Real-Time Practice Exercises & Projects",
+                    "Official Technical Skill Certification"
+                ]
+            }
+        };
+
+        const projectData = {
+            javaprojects: {
+                title: "Java IEEE Projects",
+                icon: "fa-brands fa-java",
+                desc: "Complete enterprise Java academic project execution including Spring Boot, Hibernate, J2EE, and microservices architecture.",
+                meta1Label: "Tech Stack", meta1Val: "Java, Spring Boot, MySQL",
+                meta2Label: "Deliverables", meta2Val: "Source Code, IEEE Paper, PPT & Thesis",
+                listTitle: "Sample Java IEEE Topics",
+                items: [
+                    "Secure Cloud Storage with Attribute-Based Encryption in Java",
+                    "Distributed Banking & Fraud Detection Portal",
+                    "E-Healthcare Management System with Role-Based Access Control",
+                    "Complete Working Code, Thesis Report, PPT & Defense Preparation"
+                ]
+            },
+            pythonprojects: {
+                title: "Python IEEE Projects",
+                icon: "fa-brands fa-python",
+                desc: "Advanced Python applications focusing on Django web frameworks, data automation, web scrapers, and predictive engines.",
+                meta1Label: "Tech Stack", meta1Val: "Python 3.x, Django, Flask, SQLite",
+                meta2Label: "Deliverables", meta2Val: "Complete Code, Report, PPT & Viva Guide",
+                listTitle: "Sample Python IEEE Topics",
+                items: [
+                    "Automated Web Scraping and Price Intelligence System",
+                    "Smart Attendance System with Face Recognition",
+                    "E-Learning Portal with Dynamic Quiz & Analytics Engine",
+                    "Source Code, Complete Documentation, and Viva Voce Coaching"
+                ]
+            },
+            androidprojects: {
+                title: "Android Mobile App Projects",
+                icon: "fa-brands fa-android",
+                desc: "Native Android application development using Android Studio, Java/Kotlin, Firebase backend, and REST APIs.",
+                meta1Label: "Tech Stack", meta1Val: "Android Studio, Java/Kotlin, Firebase",
+                meta2Label: "Deliverables", meta2Val: "APK, Full Source Code, Documentation",
+                listTitle: "Sample Android IEEE Topics",
+                items: [
+                    "Women Safety Mobile App with GPS Tracking & Instant SOS",
+                    "Smart Campus Student Management App with Push Notifications",
+                    "IoT-Controlled Smart Home Automation via Android App",
+                    "Complete APK Build, Source Code, IEEE Paper Documentation & PPT"
+                ]
+            },
+            datascience: {
+                title: "Data Science & Big Data Projects",
+                icon: "fa-solid fa-chart-pie",
+                desc: "Predictive analytics, data pipeline engineering, statistical analysis, and machine learning models built on large datasets.",
+                meta1Label: "Tech Stack", meta1Val: "Python, Pandas, NumPy, Scikit-Learn",
+                meta2Label: "Deliverables", meta2Val: "Jupyter Notebooks, Dataset, Report, PPT",
+                listTitle: "Sample Data Science Topics",
+                items: [
+                    "Predictive Customer Churn Analysis for Telecom Industry",
+                    "Stock Market Trend & Financial Risk Prediction Engine",
+                    "COVID-19 & Medical Data Visualization Dashboard",
+                    "Cleaned Datasets, Analytical Notebooks, PPT & Synopsis Documentation"
+                ]
+            },
+            blockchain: {
+                title: "Blockchain & Decentralized App Projects",
+                icon: "fa-solid fa-link",
+                desc: "Decentralized applications (DApps), Smart Contracts, ledger security, and cryptographic identity management.",
+                meta1Label: "Tech Stack", meta1Val: "Solidity, Ethereum, Web3.js, MetaMask",
+                meta2Label: "Deliverables", meta2Val: "Smart Contracts, Web Portal, Report, PPT",
+                listTitle: "Sample Blockchain Topics",
+                items: [
+                    "Tamper-Proof Electronic Voting System using Ethereum Blockchain",
+                    "Decentralized Supply Chain Management and Traceability",
+                    "Blockchain-Based Fake Product Detection using QR Codes",
+                    "Deployed Smart Contracts, Web UI Integration, PPT & IEEE Thesis Paper"
+                ]
+            },
+            iot: {
+                title: "Internet of Things (IoT) Projects",
+                icon: "fa-solid fa-network-wired",
+                desc: "Embedded systems integration, sensor telemetry, microcontrollers (ESP32 / Raspberry Pi / Arduino), and cloud IoT portals.",
+                meta1Label: "Tech Stack", meta1Val: "ESP32, Raspberry Pi, Blynk, MQTT",
+                meta2Label: "Deliverables", meta2Val: "Hardware Circuit Diagram, Code, Report",
+                listTitle: "Sample IoT IEEE Topics",
+                items: [
+                    "Smart Agriculture Soil & Crop Monitoring System using IoT",
+                    "IoT-based Patient Health Monitoring with Remote Alerts",
+                    "Smart City Garbage & Energy Management System",
+                    "Circuit Diagrams, Embedded C / Python Code, Hardware Setup & PPT"
+                ]
+            },
+            imageprocessing: {
+                title: "Image Processing & Computer Vision Projects",
+                icon: "fa-solid fa-camera",
+                desc: "Computer vision algorithms, image feature extraction, segmentation, and automated optical detection using OpenCV.",
+                meta1Label: "Tech Stack", meta1Val: "Python, OpenCV, MATLAB, TensorFlow",
+                meta2Label: "Deliverables", meta2Val: "Executable Scripts, IEEE Documentation, PPT",
+                listTitle: "Sample Image Processing Topics",
+                items: [
+                    "Early Plant Disease Identification via Leaf Image Processing",
+                    "Driver Drowsiness & Fatigue Detection System",
+                    "Automated License Plate Recognition (ALPR) for Traffic Flow",
+                    "Processed Image Datasets, Source Code, PPT & Viva Defense Prep"
+                ]
+            },
+            nlp: {
+                title: "Natural Language Processing (NLP) Projects",
+                icon: "fa-solid fa-comments",
+                desc: "Text processing, computational linguistics, language translation, sentiment mining, and conversational AI models.",
+                meta1Label: "Tech Stack", meta1Val: "Python, NLTK, Spacy, Transformers, BERT",
+                meta2Label: "Deliverables", meta2Val: "Model Files, Web Interface, Thesis Report",
+                listTitle: "Sample NLP IEEE Topics",
+                items: [
+                    "Automated Fake News & Spam Detection Engine using NLP",
+                    "AI Customer Support Chatbot with Intent Recognition",
+                    "Social Media Sentiment Analysis for Brand Management",
+                    "Trained Models, Web Frontend Integration, Thesis Report & Presentation"
+                ]
+            },
+            aiml: {
+                title: "AI & Machine Learning IEEE Projects",
+                icon: "fa-solid fa-brain",
+                desc: "Full IEEE project execution utilizing modern Python frameworks, Deep Learning models, and predictive analytics.",
+                meta1Label: "IEEE Papers", meta1Val: "Latest IEEE Transactions",
+                meta2Label: "Deliverables", meta2Val: "Code, Report, Synopsis, PPT",
+                listTitle: "Sample IEEE Domains",
+                items: [
+                    "Automated Disease Detection via Medical Image Processing",
+                    "Real-time Traffic Management using YOLO Computer Vision",
+                    "Fake News & Sentiment Analysis with NLP",
+                    "Complete Working Code, Thesis Report, PPT & Viva Guide"
+                ]
+            },
+            webdev: {
+                title: "Web & Full Stack Projects",
+                icon: "fa-solid fa-code",
+                desc: "Real-time web application execution utilizing Java Spring Boot, Python Django, .NET Core, or Node.js backends.",
+                meta1Label: "Tech Stack", meta1Val: "Java / Python / React / .NET",
+                meta2Label: "Deliverables", meta2Val: "Full Code + Database + Document",
+                listTitle: "Sample IEEE Domains",
+                items: [
+                    "E-Commerce Platform with Payment Gateway & Security",
+                    "Cloud-based Healthcare Portal with Role Management",
+                    "Blockchain-Assisted Secure Document Verification",
+                    "Complete DB Schema, Source Code & Presentation Prep"
+                ]
+            },
+            cyber: {
+                title: "Cyber Security & Cloud Projects",
+                icon: "fa-solid fa-shield-halved",
+                desc: "Research projects focused on data encryption algorithms, intrusion detection, and cloud storage security.",
+                meta1Label: "Domain Scope", meta1Val: "Encryption / Cloud Security",
+                meta2Label: "Deliverables", meta2Val: "Working Prototype + Documentation",
+                listTitle: "Sample IEEE Domains",
+                items: [
+                    "Intrusion Detection System (IDS) using Machine Learning",
+                    "Hybrid Cryptography for Cloud File Storage",
+                    "Phishing Detection Engine using Web Scrapers",
+                    "Complete Project Documentation & Viva Q&A Support"
+                ]
+            }
+        };
+
+        const internshipData = {
+            corporate: {
+                title: "Corporate Student Internship",
+                icon: "fa-solid fa-briefcase",
+                desc: "Practical software development internship working on live project modules under developer mentorship.",
+                meta1Label: "Duration Options", meta1Val: "1 Month / 2 Months / 3 Months",
+                meta2Label: "Certification", meta2Val: "Official Internship Credential",
+                listTitle: "Internship Modules",
+                items: [
+                    "Hands-on Software Module Development",
+                    "Database Engineering & Query Optimization",
+                    "Version Control (Git) & Standard Development Tools",
+                    "Verified Corporate Internship Certificate"
+                ]
+            },
+            ipt: {
+                title: "Inplant Training (IPT)",
+                icon: "fa-solid fa-building-user",
+                desc: "Short-term practical training held during semester breaks to fulfill university IPT guidelines.",
+                meta1Label: "Duration Options", meta1Val: "5 Days / 10 Days / 15 Days",
+                meta2Label: "Certification", meta2Val: "Official IPT Certificate",
+                listTitle: "IPT Highlights",
+                items: [
+                    "Overview of Software Development Lifecycle (SDLC)",
+                    "Hands-on Technology Workshops",
+                    "Industrial Software Architecture Concepts",
+                    "Official IPT Certificate for Academic Credit"
+                ]
+            }
+        };
+
+        // UI NAVIGATION ENGINE
+        function switchTab(tabId) {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            const activePage = document.getElementById('page-' + tabId);
+            if (activePage) activePage.classList.remove('hidden');
+
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('text-brandPink', 'border-b-2', 'border-brandPink');
+                btn.classList.add('text-slate-600');
+            });
+
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('text-brandPink', 'border-b-2', 'border-brandPink');
+                activeBtn.classList.remove('text-slate-600');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        // MODAL ENGINE
+        function openModal(data) {
+            document.getElementById('modal-title').innerHTML = `<i class="${data.icon} text-white"></i> ${data.title}`;
+            document.getElementById('modal-description').innerText = data.desc;
+            document.getElementById('modal-meta-label-1').innerText = data.meta1Label;
+            document.getElementById('modal-meta-val-1').innerText = data.meta1Val;
+            document.getElementById('modal-meta-label-2').innerText = data.meta2Label;
+            document.getElementById('modal-meta-val-2').innerText = data.meta2Val;
+
+            const listContainer = document.getElementById('modal-list-items');
+            listContainer.innerHTML = '';
+            data.items.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2 text-slate-700';
+                li.innerHTML = `<i class="fa-solid fa-circle-check text-brandPink mt-1"></i> <span>${item}</span>`;
+                listContainer.appendChild(li);
+            });
+
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function showCourseDetails(key) { openModal(courseData[key] || courseData['generic']); }
+        function showProjectDetails(key) { openModal(projectData[key] || projectData['aiml']); }
+        function showInternshipDetails(key) { openModal(internshipData[key] || internshipData['corporate']); }
+        function closeInfoModal() { document.getElementById('info-modal').classList.add('hidden'); }
+
+        // PROJECT FILTERING ENGINE
+        function filterProjects() {
+            const degree = document.getElementById('project-degree-filter').value;
+            const domain = document.getElementById('project-domain-filter').value;
+            const cards = document.querySelectorAll('.project-card');
+
+            cards.forEach(card => {
+                const cardDomain = card.getAttribute('data-domain');
+                const cardDegrees = card.getAttribute('data-degree').split(' ');
+
+                const matchesDomain = (domain === 'all' || cardDomain === domain);
+                const matchesDegree = (degree === 'all' || cardDegrees.includes(degree));
+
+                if (matchesDomain && matchesDegree) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function resetProjectFilters() {
+            document.getElementById('project-degree-filter').value = 'all';
+            document.getElementById('project-domain-filter').value = 'all';
+            filterProjects();
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! Your inquiry has been registered with Wavtech Solutions. Our team will contact you shortly.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
